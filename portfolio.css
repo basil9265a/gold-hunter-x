@@ -36,6 +36,23 @@
 .pf-bot img{width:34px}
 .pf-manual{background:#202126;color:#ddd9ce;border-color:var(--line)}
 .pf-secondary{margin-top:14px}
+.pf-control{border-top:1px solid var(--line);padding:4px 0 14px}
+.pf-control>.pair,.pf-state,#pfRealHelp .pair{flex-wrap:wrap;gap:5px}
+.pf-state{display:flex;align-items:center;font-size:14px;gap:9px}
+.pf-control .link{font-size:13px;gap:6px;margin:0;padding:6px 0;min-height:42px}
+.pf-control .link svg{width:15px;height:15px}
+.pf-control .actions button{min-height:45px;padding:7px;margin:3px 0}
+.pf-control .actions span{display:inline-flex}
+.pf-feedback,.ctrl-note{font-size:13px;line-height:1.65;margin:8px 0 0;color:var(--muted);overflow-wrap:anywhere}
+.pf-feedback{color:var(--gold)}
+.pf-feedback:empty{display:none}
+#commandResult{overflow-wrap:anywhere}
+#useExistingBot{width:100%;justify-content:flex-start;text-align:start;gap:10px;margin:12px 0 0;font-size:13px}
+#useExistingBot .flip{margin-inline-start:auto}
+#pfRealHelp{margin-bottom:16px;padding-block:14px}
+#pfRealHelp a,#useExistingBot{color:var(--gold);border:1px solid #efc27344;border-radius:12px;background:#efc27309;padding:9px 12px}
+#pfRealHelp a{font-weight:600;text-decoration:none;font-size:14px;white-space:nowrap}
+#pfRealHelp p{margin-top:9px;line-height:1.7}
 .pf-muted{padding-top:8px;color:#dbc28f}
 .pf-buttons{display:flex;gap:12px;margin-top:auto;padding-top:12px}
 .pf-buttons button{padding-inline:4px;gap:6px;margin:0;font-size:14px;min-height:44px}

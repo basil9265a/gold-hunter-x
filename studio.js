@@ -146,13 +146,46 @@ function online(){
  const age=Date.now()-Date.parse(status?.last_heartbeat);
  return !!user&&navigator.onLine&&!!status?.connected&&age>=-30000&&age<30000;
 }
-// Portfolio receives a dedicated table handle and a read-only projection of the engine.
+// All controls target the single existing demo bridge. No portfolio ID is a trading destination.
+function controls(){
+ const live=online(),c=commandInfo;
+ const expired=c?.status==='PENDING'&&Date.parse(c.expires_at)<=Date.now();
+ const state=expired?'EXPIRED':c?.status;
+ const pending=state==='PENDING'||state==='PROCESSING';
+ const awaitingHeartbeat=state==='COMPLETED'&&c.command==='START'&&
+  Date.parse(c.completed_at)>Date.parse(status?.last_heartbeat)&&status?.running!==true;
+ const enabled=live&&available&&!busy;
+ const title=!live?t('غير متصل','Offline'):status.running===true?t('يعمل','Running'):
+  status.running===false?t('متوقف','Stopped'):t('غير معروف','Unknown');
+ let feedback='';
+ if(!live)feedback=t('بانتظار اتصال حديث من محرك MT5.','Waiting for a fresh MT5 engine signal.');
+ else if(!available)feedback=t('بانتظار التحقق من الأوامر.','Waiting to verify commands.');
+ else if(busy)feedback=t('جارٍ إرسال الطلب…','Sending request…');
+ else if(c){
+  const label={START:t('التشغيل','Start'),STOP:t('الإيقاف','Stop'),CLOSE_ALL:t('الإغلاق','Close all'),
+   RELOAD_SETTINGS:t('تحديث الإعدادات','Reload settings')}[c.command]||t('طلب','Request');
+  const response={PENDING:t('بانتظار المحرك','Queued'),PROCESSING:t('قيد التنفيذ','Processing'),
+   COMPLETED:t('أكّد المحرك التنفيذ','Confirmed by engine'),FAILED:t('فشل التنفيذ','Failed'),
+   EXPIRED:t('انتهت مهلة الطلب','Request expired')}[state]||t('لم يتأكد التنفيذ','Unconfirmed');
+  const checkOnly=state==='COMPLETED'&&c.command==='START'&&c.result==='Order check only started';
+  const detail=checkOnly?t('فحص فقط، دون فتح صفقات','Check only, no orders'):
+   awaitingHeartbeat?t('بانتظار تحديث الحالة','Awaiting status update'):
+   !privateMode&&c.result&&!['Scanner stopped','Demo engine started','Command expired','Order check only started'].includes(c.result)?c.result:'';
+  const when=c.completed_at||c.created_at;
+  feedback=[t('آخر طلب','Last request'),label,response,detail,when&&stamp(when)].filter(Boolean).join(' · ');
+ }
+ return {title,feedback,live,
+  start:enabled&&!pending&&!awaitingHeartbeat&&status.running===false,
+  stop:enabled&&!(pending&&c.command==='STOP'),
+  close:enabled&&!(pending&&c.command==='CLOSE_ALL')};
+}
 const portfolio=window.ghxPortfolio?.({
  $,all,t,icon,node,notify,money,stamp,show,
  table:()=>db.from('ghx_portfolio_accounts'),
  hidden:()=>privateMode,language:()=>ar?'ar':'en',
  engine:()=>({live:online(),balance:status?.balance,at:status?.last_heartbeat,
-  equity:status?.equity,floating:status?.floating_profit,open:status?.open_positions})
+  equity:status?.equity,floating:status?.floating_profit,open:status?.open_positions,controls:controls()}),
+ demoStart:()=>command('START'),demoStop:()=>command('STOP'),checkEngine:()=>refresh()
 });
 function render(){
  if(!user)return;
@@ -161,7 +194,8 @@ function render(){
  $('connection').textContent=live?t('متصل بالمحرك','Engine online'):t('المحرك غير متصل','Engine offline');
  const hb=status?.last_heartbeat;
  $('heartbeat').textContent=hb&&Number.isFinite(Date.parse(hb))?t('آخر اتصال ','Last signal ')+time(hb):t('بانتظار البيانات','Awaiting data');
- $('running').textContent=!live?t('غير معروف','Unknown'):d.running?t('يعمل','Running'):t('متوقف','Stopped');
+ const control=controls();
+ $('running').textContent=control.title;
  for(const [name,key] of [['balance','balance'],['equity','equity'],['profit','floating_profit']]){
   $(name).textContent=live?money(d[key]):'—';
  }
@@ -171,11 +205,10 @@ function render(){
  $('marketState').textContent=d?.market_state||'—';
  $('activeStrategy').textContent=names[d?.active_strategy]?.[ar?0:1]||d?.active_strategy||'—';
  $('botMessage').textContent=!live?t('التحكم معطّل لحين وصول بيانات حديثة.','Controls need a fresh engine signal.'):privateMode?t('وضع الخصوصية مفعّل','Privacy mode on'):d.status_message||t('المحرك متصل','Engine connected');
- const cmd=commandInfo;
- const expired=cmd?.status==='PENDING'&&Date.parse(cmd.expires_at)<Date.now();
- $('commandResult').textContent=!live?'':!available?t('في انتظار التحقق من الأوامر','Checking commands'):cmd?
- [cmd.command,expired?'EXPIRED':cmd.status,!privateMode&&cmd.result].filter(Boolean).join(' · '):'';
- for(const id of ['startBtn','stopBtn','closeBtn'])$(id).disabled=!live||!available||busy;
+ $('commandResult').textContent=live?control.feedback:'';
+ $('startBtn').disabled=!control.start;
+ $('stopBtn').disabled=!control.stop;
+ $('closeBtn').disabled=!control.close;
  chart();
  portfolio?.paint();
 }
@@ -274,7 +307,7 @@ async function refresh(){
     samples=samples.slice(-120);
    }else samples=[];
    render();
-   const cmd=await db.from('ghx_commands').select('command,status,result,expires_at')
+   const cmd=await db.from('ghx_commands').select('command,status,result,expires_at,created_at,completed_at')
     .eq('user_id',uid).order('created_at',{ascending:false}).limit(1).maybeSingle();
    if(v!==generation)return;
    available=!cmd.error;commandInfo=cmd.data;render();
@@ -285,10 +318,11 @@ async function refresh(){
  return inFlight;
 }
 async function command(name){
- if(!online()||busy||!available)return;
- if(name==='START'&&!confirm(t('إرسال طلب تشغيل البوت التجريبي؟','Request demo bot start?')))return;
- if(name==='CLOSE_ALL'&&!confirm(t('إغلاق جميع صفقات هذا البوت التجريبي؟','Close all positions managed by this demo bot?')))return;
- if(!online())return render();
+ const allowed=()=>controls()[{START:'start',STOP:'stop',CLOSE_ALL:'close'}[name]];
+ if(!allowed())return render();
+ if(name==='START'&&!confirm(t('تشغيل البوت على الحساب التجريبي المرتبط؟ قد يفتح صفقات تجريبية حسب إعدادات المحرك.','Start the linked demo bot? Depending on its configuration, it may open demo trades.')))return;
+ if(name==='CLOSE_ALL'&&!confirm(t('إيقاف البوت وإغلاق جميع صفقاته التجريبية؟','Stop the bot and close all its demo positions?')))return;
+ if(!allowed())return render();
  const v=generation;
  busy=true;render();
  try{
@@ -296,8 +330,14 @@ async function command(name){
   if(v!==generation)return;
   if(error)throw error;
   notify(t('أُرسل الطلب. في انتظار تأكيد المحرك.','Request queued. Waiting for confirmation.'));
+  // A poll already in progress may predate the insert.
+  if(inFlight)await inFlight;
+  if(v!==generation)return;
   await refresh();
- }catch{if(v===generation)notify(t('تعذر تأكيد الطلب. راجع السجل.','Could not verify the request. Check the log.'))}
+ }catch{if(v===generation){
+  available=false;
+  notify(t('تعذر تأكيد الطلب. حدّث الحالة قبل إعادة المحاولة.','Request unconfirmed. Refresh status before trying again.'));
+ }}
  finally{if(v===generation){busy=false;render()}}
 }
 $('startBtn').onclick=()=>command('START');

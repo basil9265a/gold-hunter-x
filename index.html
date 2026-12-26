@@ -9,10 +9,10 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./falcon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png?v=2">
-<link rel="stylesheet" href="./studio.css?v=2.1">
-<link rel="stylesheet" href="./portfolio.css?v=2.1">
-<script defer src="./portfolio.js?v=2.1"></script>
-<script defer src="./studio.js?v=2.1"></script>
+<link rel="stylesheet" href="./studio.css?v=2.2">
+<link rel="stylesheet" href="./portfolio.css?v=2.2">
+<script defer src="./portfolio.js?v=2.2"></script>
+<script defer src="./studio.js?v=2.2"></script>
 </head>
 <body>
 <header>
@@ -76,7 +76,8 @@
       <button id="startBtn" disabled class="green"><span data-icon="play"></span><span data-en="Start">تشغيل</span></button>
       <button id="stopBtn" disabled class="red"><span data-icon="stop"></span><span data-en="Stop">إيقاف</span></button>
     </div>
-    <button class="wide outline" id="closeBtn" disabled data-en="Close all bot positions">إغلاق جميع صفقات البوت</button>
+    <p class="ctrl-note" data-en="Stop blocks new entries. Positions remain open.">الإيقاف يمنع الدخول في صفقات جديدة ويترك الصفقات المفتوحة.</p>
+    <button class="wide outline" id="closeBtn" disabled data-en="Stop and close all bot positions">إيقاف وإغلاق جميع صفقات البوت</button>
     <div id="commandResult" class="hint" dir="auto" role="status"></div>
   </article>
   <article class="market">
@@ -98,6 +99,12 @@
    <select id="pfSort"></select>
   </div>
   <p class="pf-notice" role="status" hidden></p>
+  <article id="pfRealHelp" hidden>
+   <div class="pair"><h2><span data-icon="market"></span><span data-en="Exness accounts">حسابات Exness</span></h2>
+    <a href="https://www.exness.com/webterminal/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span data-en="Open MT5">فتح MT5</span> ↗</a>
+   </div>
+   <p class="hint" data-en="Sign in on the official platform using your server, account number and password. This opens a separate tab. It does not sync GHX or run the bot.">اختَر السيرفر وأدخل رقم الحساب وكلمة المرور في منصة الوسيط الرسمية. تفتح في صفحة منفصلة ولا تزامن الرصيد أو تشغّل البوت.</p>
+  </article>
   <div id="pfAccounts" hidden>
    <article class="pf-total">
     <div class="pair"><span data-en="Total balance">إجمالي الرصيد</span><span id="pfCount" class="tag"></span></div>
@@ -107,7 +114,7 @@
    </article>
    <div id="accountList"></div>
    <details id="pfArchive" hidden><summary></summary><div id="archiveList"></div></details>
-   <p class="pf-note" data-en="Only the current demo balance syncs from the bot. Update other balances and all funding totals manually in USD. These records never send trading orders.">رصيد البوت التجريبي الحالي يتحدّث تلقائيًا. حدّث بقية الأرصدة وكل الإيداعات والسحوبات يدويًا بالدولار. تسجيل الحسابات لا يرسل أوامر تداول.</p>
+   <p class="pf-note" data-en="Only the linked demo balance syncs automatically. Update other balances and all deposits and withdrawals manually in USD.">رصيد البوت التجريبي يتحدّث تلقائيًا. حدّث بقية الأرصدة وكل الإيداعات والسحوبات يدويًا بالدولار.</p>
   </div>
  </section>
  <section id="goals" class="pf" hidden>
@@ -184,7 +191,7 @@
    <button class="gold wide" id="saveBtn" disabled data-en="Save settings">حفظ الإعدادات</button>
   </form>
   <article class="options">
-   <div class="pair"><h2 data-en="Application">التطبيق</h2><span class="tag">GHX UI 2.1</span></div>
+   <div class="pair"><h2 data-en="Application">التطبيق</h2><span class="tag">GHX UI 2.2</span></div>
    <button class="install link"><span data-icon="install"></span><span data-en="Install the app">تثبيت التطبيق</span></button>
    <button class="link" id="check"><span data-icon="refresh"></span><span data-en="Check for updates">التحقق من التحديثات</span></button>
    <button class="link" id="logoutBtn"><span data-icon="exit"></span><span data-en="Sign out">تسجيل الخروج</span></button>
@@ -201,11 +208,12 @@
    <button id="editorClose" type="button" class="ic" data-icon="x"></button>
   </div>
   <p id="editorNote" class="hint"></p>
+  <button type="button" id="useExistingBot" hidden><span data-icon="bot"></span><span data-en="Go to linked demo bot">انتقل لحساب البوت التجريبي المرتبط</span><span class="flip" data-icon="arrow"></span></button>
   <fieldset id="pfFields">
    <label for="pfName" data-en="Account nickname">اسم الحساب</label>
    <input id="pfName" required maxlength="48" dir="auto">
    <div class="pf-two">
-    <div><label for="pfBroker" data-en="Broker (optional)">الوسيط (اختياري)</label><input id="pfBroker" maxlength="40" dir="auto"></div>
+    <div><label for="pfBroker" data-en="Broker or server">الوسيط أو السيرفر</label><input id="pfBroker" maxlength="40" dir="auto"></div>
     <div><label for="pfKind" data-en="Account type">نوع الحساب</label><select id="pfKind"><option value="demo" data-en="Demo">تجريبي</option><option value="real" data-en="Real">حقيقي</option></select></div>
    </div>
    <label for="pfAmount" data-en="Current balance (USD)">الرصيد الحالي بالدولار</label>

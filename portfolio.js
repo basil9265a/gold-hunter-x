@@ -1,6 +1,6 @@
 'use strict';
-// USD tracking only. The engine supplies a read-only status, never a destination for commands.
-window.ghxPortfolio=function({$,all,t,icon,node,notify,money,stamp,show,table,hidden,language,engine}){
+// Only the primary demo has access to the bridge. All other cards are tracking records.
+window.ghxPortfolio=function({$,all,t,icon,node,notify,money,stamp,show,table,hidden,language,engine,demoStart,demoStop,checkEngine}){
  const milestones=[1000000,2000000,5000000]; // cents
  const editor=$('accountEditor');
  let uid=null,page='',rows=null,version=0,pending=false,failed=false,saving=false;
@@ -57,6 +57,7 @@ window.ghxPortfolio=function({$,all,t,icon,node,notify,money,stamp,show,table,hi
   for(const id of ['pfTotal','pfTotals','pfCount','pfExplain','accountList','archiveList','pfScope',
    'goalValue','goalPercent','goalNext','goalLeft','milestones','goalAccounts','goalInfo','goalFormula'])$(id).replaceChildren();
   $('pfArchive').open=false;$('pfArc').style.visibility='hidden';
+  $('pfRealHelp').hidden=true;
   $('pfGoals').hidden=$('pfAccounts').hidden=true;$('addAccount').disabled=true;
  }
  function activate(tab){
@@ -119,12 +120,40 @@ window.ghxPortfolio=function({$,all,t,icon,node,notify,money,stamp,show,table,hi
  function view(r){
   scope=keyOf(r);show('goals');
  }
+ function demoPanel(e){
+  const c=e.controls,box=node('div','','pf-control'),head=node('div','','pair');
+  const title=node('b',t('البوت التجريبي','Demo bot'));
+  const badge=node('span',c.title,'tag');
+  const check=makeButton(t('فحص الاتصال','Check link'),async()=>{
+   const owner=uid;
+   check.disabled=true;
+   try{
+    await checkEngine();
+    if(!owner||owner!==uid||page!=='accounts'||kind!=='demo')return;
+    notify(engine().live?t('وصلت بيانات حديثة من المحرك','Fresh engine signal received'):
+     t('لا توجد إشارة حديثة. تأكد من تشغيل MT5 والمحرك.','No fresh signal. Check that MT5 and the engine are running.'));
+   }finally{check.disabled=false}
+  },'link','refresh');
+  const cluster=node('div','','pf-state');
+  cluster.append(title,badge);head.append(cluster,check);
+  const actions=node('div','','actions');
+  const start=makeButton(t('تشغيل','Start'),demoStart,'green','play');
+  const stop=makeButton(t('إيقاف','Stop'),demoStop,'red','stop');
+  start.disabled=!c.start;stop.disabled=!c.stop;
+  actions.append(start,stop);
+  const feedback=node('p',c.feedback,'pf-feedback');
+  feedback.setAttribute('role','status');feedback.dir='auto';
+  box.append(head,actions,feedback,node('p',t('الإيقاف يترك الصفقات المفتوحة. للإغلاق استخدم زر الإغلاق في الرئيسية.','Stop leaves positions open. Use the close button on Home to close them.'),'ctrl-note'));
+  return box;
+ }
  function card(r,e){
   const a=node('article','','pf-card'),top=node('div','','pair pf-card-head'),numbers=node('div','','pf-metrics');
   const title=heading(r,e);
   const bal=cell(t('الرصيد','Balance'),cash(r.balance),'pf-balance');
   top.append(title,bal);metrics(numbers,r.deposit,r.withdrawal,r.net);
-  a.append(top,numbers);
+  a.append(top);
+  if(primary(r)&&r.kind==='demo'&&kind==='demo'&&!r.archived)a.append(demoPanel(e));
+  a.append(numbers);
   if(!r.included&&!r.archived)a.append(node('small',t('خارج أهداف المجموعة','Excluded from group goals'),'pf-muted'));
   if(primary(r)&&r.deposit==null)a.append(node('p',t('سجّل إجمالي الإيداع والسحب لحساب صافي الربح.','Enter funding totals to calculate net profit.'),'hint'));
   if(primary(r)&&r.balance!=null){
@@ -242,13 +271,14 @@ window.ghxPortfolio=function({$,all,t,icon,node,notify,money,stamp,show,table,hi
   if(!uid||!page)return;
   const e=engine();
   const sig=JSON.stringify([page,changed,sort,measure,kind,scope,hidden(),language(),saving,failed,pending,
-   e.live,e.balance,e.equity,e.floating,e.open,e.at?.slice(0,16)]);
+   e.live,e.balance,e.equity,e.floating,e.open,e.at?.slice(0,16),page==='accounts'&&kind==='demo'?e.controls:null]);
   if(signature===sig)return;
   signature=sig;
   if(editor.open&&editing&&primary(editing)){
    $('pfAmount').value=fmt(balanceOf(e));preview();
   }
   active('[data-kind]','kind',kind);
+  $('pfRealHelp').hidden=kind!=='real';
   $('addAccount').disabled=!rows||saving;
   const notice=$(page).querySelector('.pf-notice');
   notice.hidden=!failed&&!!rows;
@@ -269,8 +299,10 @@ window.ghxPortfolio=function({$,all,t,icon,node,notify,money,stamp,show,table,hi
   clearEditor();editing=record;
   const bot=!!record&&primary(record);
   put('editorHeading',!record?t('إضافة حساب','Add account'):bot?t('بيانات حساب البوت','Bot account details'):t('تعديل الحساب','Edit account'));
-  put('editorNote',bot?t('الرصيد من الربط التجريبي الحالي. إذا غيّرت حساب البوت، راجع الإجماليات.','Balance follows the current demo feed. Review totals if you switch the bot account.'):
-   t('متابعة يدوية فقط. استخدم اسمًا مستعارًا دون كلمة مرور أو بيانات دخول.','Manual tracking only. Use a nickname, never your trading credentials.'));
+  put('editorNote',bot?t('الرصيد من المحرك التجريبي الحالي. تعديل الاسم أو السيرفر هنا للتعريف فقط ولا يغيّر اتصال MT5.','Balance follows the current demo engine. Editing the name or server label does not switch MT5 accounts.'):
+   t('للمتابعة اليدوية فقط. اسم السيرفر للتعريف بالحساب. لا تكتب كلمة المرور أو رقم الدخول هنا.','Manual tracking only. Server is a label. Never enter your password or trading login here.'));
+  $('useExistingBot').hidden=!!record;
+  delete $('accountForm').dataset.dirty;
   $('editorClose').setAttribute('aria-label',t('إلغاء','Cancel'));
   $('pfName').value=record?.name||'';
   $('pfName').placeholder=t('مثال، حساب الذهب','Example, My gold account');
@@ -358,6 +390,15 @@ window.ghxPortfolio=function({$,all,t,icon,node,notify,money,stamp,show,table,hi
  editor.onclose=clearEditor;
  $('editorClose').onclick=()=>editor.close();
  $('addAccount').onclick=()=>openEditor();
+ $('accountForm').addEventListener('input',()=>{$('accountForm').dataset.dirty='1'});
+ $('useExistingBot').onclick=()=>{
+  if(!editor.open||editing||saving||!uid)return;
+  if($('accountForm').dataset.dirty&&!confirm(t('ترك البيانات غير المحفوظة والانتقال لحساب البوت؟','Discard unsaved entries and go to the bot?')))return;
+  editor.close();choose('demo');
+  const panel=$('accountList').querySelector('.pf-control');
+  panel?.scrollIntoView({block:'center'});
+  panel?.querySelector('.link')?.focus({preventScroll:true});
+ };
  $('manageAccounts').onclick=()=>show('accounts');
  all('[data-kind]').forEach(el=>el.onclick=()=>choose(el.dataset.kind));
  all('[data-measure]').forEach(el=>el.onclick=()=>{measure=el.dataset.measure;updatePrefs();paint()});
