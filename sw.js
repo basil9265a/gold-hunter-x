@@ -1,5 +1,5 @@
-// GHX UI 2.0. Bump this version with each release.
-const version='2.0';
+// GHX UI 2.1. Bump this version with each release.
+const version='2.1';
 self.addEventListener('message',e=>{
  if(e.data==='ACTIVATE')e.waitUntil(self.skipWaiting());
 });

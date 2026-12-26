@@ -9,8 +9,10 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./falcon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png?v=2">
-<link rel="stylesheet" href="./studio.css?v=2">
-<script defer src="./studio.js?v=2"></script>
+<link rel="stylesheet" href="./studio.css?v=2.1">
+<link rel="stylesheet" href="./portfolio.css?v=2.1">
+<script defer src="./portfolio.js?v=2.1"></script>
+<script defer src="./studio.js?v=2.1"></script>
 </head>
 <body>
 <header>
@@ -48,6 +50,8 @@
  <div class="state"><span id="connection"></span><span id="heartbeat"></span></div>
  <nav>
   <button data-tab="dashboard" class="current"><span data-icon="home"></span><span data-en="Overview">الرئيسية</span></button>
+  <button data-tab="accounts"><span data-icon="wallet"></span><span data-en="Accounts">حساباتي</span></button>
+  <button data-tab="goals"><span data-icon="goal"></span><span data-en="Goals">أهدافي</span></button>
   <button data-tab="trades"><span data-icon="history"></span><span data-en="Activity">السجل</span></button>
   <button data-tab="settings"><span data-icon="settings"></span><span data-en="Settings">الإعدادات</span></button>
  </nav>
@@ -84,6 +88,70 @@
     </div>
   </article>
  </section>
+ <section id="accounts" class="pf" hidden>
+  <div class="pair pf-head">
+   <h2 data-en="My accounts">حساباتي</h2>
+   <button id="addAccount" class="gold" disabled><span data-icon="plus"></span><span data-en="Add account">إضافة حساب</span></button>
+  </div>
+  <div class="pf-scope">
+   <div class="tabs"><button data-kind="demo" data-en="Demo">تجريبي</button><button data-kind="real" data-en="Real">حقيقي</button></div>
+   <select id="pfSort"></select>
+  </div>
+  <p class="pf-notice" role="status" hidden></p>
+  <div id="pfAccounts" hidden>
+   <article class="pf-total">
+    <div class="pair"><span data-en="Total balance">إجمالي الرصيد</span><span id="pfCount" class="tag"></span></div>
+    <strong id="pfTotal" dir="ltr"></strong>
+    <div id="pfTotals" class="pf-metrics"></div>
+    <p id="pfExplain" class="hint"></p>
+   </article>
+   <div id="accountList"></div>
+   <details id="pfArchive" hidden><summary></summary><div id="archiveList"></div></details>
+   <p class="pf-note" data-en="Only the current demo balance syncs from the bot. Update other balances and all funding totals manually in USD. These records never send trading orders.">رصيد البوت التجريبي الحالي يتحدّث تلقائيًا. حدّث بقية الأرصدة وكل الإيداعات والسحوبات يدويًا بالدولار. تسجيل الحسابات لا يرسل أوامر تداول.</p>
+  </div>
+ </section>
+ <section id="goals" class="pf" hidden>
+  <div class="pair pf-head">
+   <h2 data-en="My goals">أهدافي</h2>
+   <button id="manageAccounts" class="link"><span data-en="My accounts">حساباتي</span><span class="flip" data-icon="arrow"></span></button>
+  </div>
+  <div class="pf-scope">
+   <div class="tabs"><button data-kind="demo" data-en="Demo">تجريبي</button><button data-kind="real" data-en="Real">حقيقي</button></div>
+   <select id="pfScope"></select>
+  </div>
+  <p class="pf-notice" role="status" hidden></p>
+  <div id="pfGoals" hidden>
+   <div class="pf-goal-grid">
+    <article class="pf-hero">
+     <div class="tabs" id="goalMode"><button data-measure="balance" data-en="Balance">الرصيد</button><button data-measure="net" data-en="Net profit">صافي الربح</button></div>
+     <div class="pf-orbit">
+      <svg viewBox="0 0 260 260" aria-hidden="true">
+       <defs><linearGradient id="pfGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fce5a6"/><stop offset=".6" stop-color="#f5bd52"/><stop offset="1" stop-color="#c28733"/></linearGradient></defs>
+       <circle cx="130" cy="130" r="123" stroke="#e7c07155" stroke-dasharray="1 4.1522" stroke-width="5" stroke-linecap="butt" />
+       <circle cx="130" cy="130" r="111" stroke="#ffffff12" stroke-width="9"/>
+       <circle id="pfArc" cx="130" cy="130" r="111" transform="rotate(-90 130 130)" stroke="url(#pfGold)" stroke-width="9" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+      <div><img src="./falcon.svg" alt=""><small id="pfMeasure"></small><b id="goalValue" dir="ltr"></b><span id="goalPercent" dir="ltr"></span></div>
+     </div>
+     <div id="goalNext"></div>
+     <div id="goalLeft"></div>
+    </article>
+    <div class="pf-stack">
+     <article>
+      <h2><span data-icon="flag"></span><span data-en="Milestones">مراحل الهدف</span></h2>
+      <div id="milestones"></div>
+     </article>
+     <article>
+      <h2><span data-icon="wallet"></span><span data-en="By account">مساهمة الحسابات</span></h2>
+      <div id="goalAccounts"></div>
+      <p id="goalInfo" class="hint"></p>
+      <button id="goalAction" class="outline wide" hidden></button>
+     </article>
+    </div>
+   </div>
+   <p class="pf-note" id="goalFormula"></p>
+  </div>
+ </section>
  <section id="trades" class="grid" hidden>
   <article>
     <div class="pair"><h2 data-en="Recent trades">آخر الصفقات</h2><span class="tag" id="total"></span></div>
@@ -116,7 +184,7 @@
    <button class="gold wide" id="saveBtn" disabled data-en="Save settings">حفظ الإعدادات</button>
   </form>
   <article class="options">
-   <div class="pair"><h2 data-en="Application">التطبيق</h2><span class="tag">GHX UI 2.0</span></div>
+   <div class="pair"><h2 data-en="Application">التطبيق</h2><span class="tag">GHX UI 2.1</span></div>
    <button class="install link"><span data-icon="install"></span><span data-en="Install the app">تثبيت التطبيق</span></button>
    <button class="link" id="check"><span data-icon="refresh"></span><span data-en="Check for updates">التحقق من التحديثات</span></button>
    <button class="link" id="logoutBtn"><span data-icon="exit"></span><span data-en="Sign out">تسجيل الخروج</span></button>
@@ -126,6 +194,34 @@
 </main>
 <div id="toast" role="status" hidden></div>
 <div id="update" hidden><span data-en="A new version is available">يتوفر تحديث للتطبيق</span><button id="apply" class="gold" data-en="Update">تحديث</button><button id="later" data-en="Later">لاحقًا</button></div>
+<dialog id="accountEditor" aria-labelledby="editorHeading">
+ <form id="accountForm" autocomplete="off">
+  <div class="pair">
+   <h2 id="editorHeading"></h2>
+   <button id="editorClose" type="button" class="ic" data-icon="x"></button>
+  </div>
+  <p id="editorNote" class="hint"></p>
+  <fieldset id="pfFields">
+   <label for="pfName" data-en="Account nickname">اسم الحساب</label>
+   <input id="pfName" required maxlength="48" dir="auto">
+   <div class="pf-two">
+    <div><label for="pfBroker" data-en="Broker (optional)">الوسيط (اختياري)</label><input id="pfBroker" maxlength="40" dir="auto"></div>
+    <div><label for="pfKind" data-en="Account type">نوع الحساب</label><select id="pfKind"><option value="demo" data-en="Demo">تجريبي</option><option value="real" data-en="Real">حقيقي</option></select></div>
+   </div>
+   <label for="pfAmount" data-en="Current balance (USD)">الرصيد الحالي بالدولار</label>
+   <input id="pfAmount" inputmode="decimal" dir="ltr" required maxlength="20" placeholder="0.00">
+   <div class="pf-two">
+    <div><label for="pfIn" data-en="Total deposits ($)">إجمالي الإيداع ($)</label><input id="pfIn" inputmode="decimal" dir="ltr" required maxlength="20" placeholder="0.00"></div>
+    <div><label for="pfOut" data-en="Total withdrawals ($)">إجمالي السحب ($)</label><input id="pfOut" inputmode="decimal" dir="ltr" required maxlength="20" placeholder="0.00"></div>
+   </div>
+   <p class="hint" data-en="Enter lifetime totals including your opening deposit. These fields do not move funds.">اكتب الإجمالي منذ فتح الحساب، بما فيه مبلغ البداية. التسجيل لا ينقل أي أموال.</p>
+   <div class="pair pf-preview"><span data-en="Net profit">صافي الربح</span><b id="pfPreview" dir="ltr"></b></div>
+   <label class="pair pf-include"><span data-en="Include in group goals">ضمّ الحساب لأهداف المجموعة</span><input type="checkbox" id="pfInclude"></label>
+   <div id="pfError" role="alert" class="down"></div>
+   <button id="pfSave" class="wide gold" data-en="Save account">حفظ الحساب</button>
+  </fieldset>
+ </form>
+</dialog>
 <dialog id="guide">
  <h2 data-en="Install Gold Hunter X">تثبيت Gold Hunter X</h2>
  <p id="steps"></p>

@@ -1,0 +1,151 @@
+/* Personal account and goal screens */
+.pf{--trim:#efc27338;--gold-bg:radial-gradient(ellipse at 18% -10%,#8a5a1a47,transparent 70%),linear-gradient(125deg,#211d17,#121315 80%);font-variant-numeric:tabular-nums}
+.pf-head h2{font-size:23px}
+.pf-head button{margin:0;min-height:43px;font-size:14px}
+.pf-scope,.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:center}
+.pf-scope{grid-template-columns:minmax(220px,325px) minmax(170px,270px);justify-content:space-between;margin:16px 0}
+.pf .tabs{margin:0;border:1px solid #ffffff12;background:#101114}
+.pf .tabs button{border-radius:8px;font-size:14px;line-height:1.4}
+.pf .tabs .current{background:#332a1c;box-shadow:inset 0 0 0 1px var(--trim)}
+.pf select,#accountEditor select{width:100%;min-width:0;max-width:100%;background:#18191d;color:#f1ece4;min-height:48px;border-radius:12px;font:inherit;font-size:14px;padding:4px 12px;border:1px solid var(--line);text-overflow:ellipsis;cursor:pointer}
+.pf-notice,.pf-note,#pfExplain,.pf-card .hint,#goalInfo{color:var(--muted);font-size:13px;line-height:1.8;margin:12px 0 0}
+.pf-notice{padding:10px 0;color:var(--gold)}
+.pf-note{margin:18px 3px 0}
+#pfExplain:empty,#goalInfo:empty{display:none}
+.pf-total,.pf-hero{background:var(--gold-bg);border-color:var(--trim);isolation:isolate;position:relative;overflow:hidden}
+.pf-total:before{content:"";background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 10px,#ffcc721a 11px,transparent 12px);width:80%;height:180%;position:absolute;bottom:5%;inset-inline-end:-20%;z-index:-1;mask-image:linear-gradient(0deg,transparent 12%,#000 50%);transform:rotate(-15deg)}
+.pf-total>.pair{color:#f3dca7}
+#pfTotal{display:block;width:fit-content;max-width:100%;font:600 clamp(27px,5vw,38px)/1.2 Arial;letter-spacing:-.7px;margin:10px 0 20px}
+.pf-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:15px;border-top:1px solid var(--line);gap:9px}
+.pf-metrics>div+div{padding-inline-start:16px;border-inline-start:1px solid var(--line)}
+.pf-metrics b,.pf-balance{display:block;width:fit-content;max-width:100%;font:600 18px/1.4 Arial;letter-spacing:-.3px;margin-top:4px}
+#pfTotals b{font-size:21px}
+#accountList,#archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.pf-card{display:flex;flex-direction:column;padding-bottom:10px}
+.pf-card-head{margin-bottom:17px}
+.pf-card-head>div:last-child{text-align:end;max-width:49%;flex-shrink:0}
+.pf-card-head .pf-title{flex:1}
+.pf-title>div:last-child{min-width:0;overflow-wrap:anywhere}
+.pf-balance{margin-inline-start:auto;font-size:21px}
+[dir=rtl] .pf-balance{margin-left:0;margin-right:auto}
+.pf-title{display:flex;align-items:center;gap:12px;min-width:0}
+.pf-title b,.pf-title small{display:block}
+.pf-title b{font-size:16px}
+.pf-title small{margin-top:2px;font-size:12px}
+.pf-bot{width:42px;height:42px;border:1px solid var(--trim);background:#251f15;display:grid;place-items:center;border-radius:14px;flex-shrink:0;color:var(--gold)}
+.pf-bot img{width:34px}
+.pf-manual{background:#202126;color:#ddd9ce;border-color:var(--line)}
+.pf-secondary{margin-top:14px}
+.pf-muted{padding-top:8px;color:#dbc28f}
+.pf-buttons{display:flex;gap:12px;margin-top:auto;padding-top:12px}
+.pf-buttons button{padding-inline:4px;gap:6px;margin:0;font-size:14px;min-height:44px}
+.pf-buttons .pf-quiet{margin-inline-start:auto;color:var(--muted);font-weight:500}
+.pf-buttons svg,.pf-index svg{width:17px;height:17px}
+.pf-buttons button:hover{color:var(--gold)}
+#pfArchive{margin-top:16px}
+#pfArchive summary{padding-block:10px;color:#c5c0b7;cursor:pointer}
+.pf-goal-grid,.pf-stack{display:grid;gap:16px;align-items:start;min-width:0}
+.pf-goal-grid{grid-template-columns:1fr 1.15fr}
+.pf-hero{position:sticky;top:22px;padding-block:25px 35px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#61452050,transparent 60%),linear-gradient(145deg,#211d18,#111214)}
+.pf-hero:before{content:"";background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 7px,#efbd5527 8px,transparent 9px);position:absolute;inset:-20% -35% -20%;z-index:-1;mask-image:radial-gradient(ellipse 55% 55% at center,transparent 0 49%,black 70%,transparent 98%);transform:rotate(-23deg);opacity:.66}
+.pf-hero .tabs{width:min(100%,345px);margin:auto;background:#09090999}
+.pf-orbit{width:min(83%,305px);aspect-ratio:1;position:relative;margin:20px auto}
+.pf-orbit>svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 9px #d68d1522)}
+.pf-orbit>div{position:absolute;inset:0 12%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.pf-orbit img{width:24%;margin-bottom:4px}
+.pf-orbit small{color:#e2cfab;font-size:14px}
+#goalValue{font:600 clamp(23px,4vw,33px)/1.26 Arial;letter-spacing:-.7px}
+#goalValue.small-value{font-size:clamp(15px,2.6vw,21px)}
+#goalPercent{color:var(--gold);font:600 18px Arial;padding-top:4px}
+#goalNext,#goalLeft{display:flex;gap:9px;justify-content:center;align-items:center;flex-wrap:wrap}
+#goalNext{font-size:18px;font-weight:600}
+#goalNext b{font:600 22px Arial;color:var(--gold)}
+#goalLeft{color:#c1bcb4;font-size:14px;margin-top:5px}
+#goalLeft:empty{display:none}
+.pf-step{display:flex;gap:14px;align-items:flex-start;margin-top:22px}
+.pf-index{height:32px;flex:0 0 32px;display:grid;place-items:center;background:#212226;border:1px solid #ffffff12;border-radius:50%;font:600 14px Arial;color:#c3bfb6}
+.pf-step.next .pf-index{background:#392e1c;color:var(--gold);border-color:#b88f4677}
+.pf-step.reached .pf-index{background:#17332a;color:var(--positive);border-color:#60d3a747}
+.pf-step>div{flex:1}
+.pf-step .pair b:first-child{font:600 19px Arial}
+.pf-step .pair b:last-child{color:#b9b9bf;font-size:14px}
+.pf-step.next .pair b:last-child{color:var(--gold)}
+.pf-track{height:7px;border-radius:12px;background:#ffffff10;overflow:hidden;margin:10px 0 6px}
+.pf-track i{display:block;background:linear-gradient(100deg,#e2a949,#ffe5a4);height:100%;border-radius:12px}
+.reached .pf-track i{background:#65d7ac}
+.reached small{color:var(--positive)}
+.pf-step small b{display:inline-block;font:500 13px Arial}
+.pf-step small:empty{display:none}
+.pf-contribution{margin-top:17px}
+.pf-contribution+.pf-contribution{padding-top:14px;border-top:1px solid var(--line)}
+.pf-contribution>b{font:600 16px Arial;max-width:45%;flex-shrink:0}
+#accountEditor{width:min(94vw,480px);max-width:94vw;max-height:92vh;max-height:92dvh;padding:22px;overscroll-behavior:contain}
+body:has(#accountEditor[open]){overflow:hidden}
+#accountEditor .hint{margin:10px 0;color:var(--muted);font-size:13px}
+#accountEditor label{font-size:14px}
+#accountEditor select{min-height:50px;font-size:16px}
+#accountEditor select:disabled{opacity:.6}
+.pf-preview{background:#ffffff07;border-radius:10px;padding:10px 14px;font-size:14px}
+.pf-preview b{font:600 17px Arial}
+.pf-include{min-height:44px;margin-top:9px}
+#pfError:not(:empty){margin-top:10px;font-size:14px}
+#pfFields .gold{margin-top:12px}
+@media(max-width:950px){
+ #accountList,#archiveList{grid-template-columns:1fr}
+ .pf-goal-grid{grid-template-columns:1fr 1fr}
+ .pf-metrics>div+div{padding-inline-start:10px}
+}
+@media(max-width:740px){
+ nav{gap:0}nav button{min-width:0;padding:8px 1px;gap:4px;font-size:12px}
+ .pf-head h2{font-size:20px}
+ .pf-scope{gap:9px;margin:12px 0;grid-template-columns:1.1fr 1fr}
+ .pf-scope select{font-size:13px;padding-inline:7px}
+ .pf-scope .tabs{gap:2px}
+ .pf-scope .tabs button{padding-inline:2px;font-size:13px}
+ .pf-goal-grid{grid-template-columns:100%;gap:14px}
+ .pf-stack{gap:14px}
+ .pf-hero{position:relative;top:auto;padding-block:16px 20px}
+ .pf-orbit{width:min(78%,230px);margin:12px auto}
+ .pf-orbit>div{gap:2px}
+ .pf-orbit img{width:22%;margin-bottom:1px}
+ #goalValue{font-size:clamp(19px,6vw,27px)}
+ #goalValue.small-value{font-size:clamp(13px,3.8vw,17px)}
+ #goalPercent{font-size:16px}
+ #goalNext{font-size:16px}#goalNext b{font-size:18px}
+ #goalLeft{font-size:13px;margin-top:2px}
+ .pf-step{margin-top:16px;gap:10px}
+ .pf-step .pair b:first-child{font-size:17px}
+ .pf-metrics b,#pfTotals b{font-size:clamp(14px,4vw,17px)}
+ .pf-metrics{gap:6px;padding-top:12px}
+ .pf-metrics>div+div{padding-inline-start:8px}
+ .pf-balance{font-size:17px}
+ .pf-title{gap:9px}
+ .pf-title b{font-size:15px}
+ .pf-title small{font-size:11px}
+ .pf-bot{width:36px;height:36px;border-radius:12px}
+ .pf-bot img{width:29px}
+ .pf-card{padding-bottom:7px}
+ .pf-note,.pf-card .hint,#pfExplain,#goalInfo{font-size:12px}
+ #accountList,#archiveList{gap:12px;margin-top:12px}
+ .pf-buttons{gap:10px;padding-top:7px}
+ .pf-buttons button{font-size:13px}
+ #accountEditor{padding:18px}
+ #accountEditor label{font-size:13px}
+}
+@media(max-width:360px){
+ nav button{font-size:11px}
+ .pf-head button{padding-inline:10px}
+ .pf-metrics b,#pfTotals b{font-size:13px}
+ .pf-metrics>div+div{padding-inline-start:5px}
+ .pf-scope{gap:6px}
+ .pf-title{gap:6px}
+ .pf-two{gap:8px}
+ #accountEditor{padding:14px}
+}
+@media(max-height:790px){
+ #accountEditor{padding-block:14px;max-height:95vh;max-height:95dvh}
+ #accountEditor input:not([type=checkbox]),#accountEditor select{height:44px;min-height:44px}
+ #accountEditor label:not(.pair){margin:7px 0 4px}
+ #accountEditor .hint{margin:6px 0;font-size:12px}
+ #pfFields .gold{margin-top:7px;min-height:45px}
+}

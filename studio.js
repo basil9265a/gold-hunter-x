@@ -3,6 +3,12 @@
 const $=id=>document.getElementById(id);
 const all=s=>document.querySelectorAll(s);
 const paths={
+ wallet:'M20 8V6H5a2 2 0 1 0 0 4h16v10H5a2 2 0 0 1-2-2V8M21 13h-5v4h5M6 6l10-3 1 3',
+ goal:'M20.5 10A9 9 0 1 1 14 3.4M16 11A4.5 4.5 0 1 1 13 7.6M12 12l5-5m0 0V5l3-3v3h3l-3 3h-3Z',
+ flag:'M5 21V4m0 1q4-3 8-1t7 0v10q-3 2-7 0t-8 1',
+ plus:'M12 4V20M4 12H20', x:'M5 5L19 19M19 5L5 19',
+ pen:'M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10',
+ check:'M4 12L9 17L20 6',
  eye:'M2 12Q12 -4 22 12Q12 28 2 12Z M15.3 12a3.3 3.3 0 1 1-6.6 0a3.3 3.3 0 1 1 6.6 0',
  hidden:'M3 3L21 21 M9 5Q16 3 22 12L19 16 M6 6Q3 9 2 12Q8 21 16 18 M10 10A3 3 0 0 0 14 14',
  mail:'M4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18V6Q2 4 4 4ZM3 6L12 13L21 6',
@@ -140,6 +146,14 @@ function online(){
  const age=Date.now()-Date.parse(status?.last_heartbeat);
  return !!user&&navigator.onLine&&!!status?.connected&&age>=-30000&&age<30000;
 }
+// Portfolio receives a dedicated table handle and a read-only projection of the engine.
+const portfolio=window.ghxPortfolio?.({
+ $,all,t,icon,node,notify,money,stamp,show,
+ table:()=>db.from('ghx_portfolio_accounts'),
+ hidden:()=>privateMode,language:()=>ar?'ar':'en',
+ engine:()=>({live:online(),balance:status?.balance,at:status?.last_heartbeat,
+  equity:status?.equity,floating:status?.floating_profit,open:status?.open_positions})
+});
 function render(){
  if(!user)return;
  const live=online(),d=live?status:null;
@@ -163,6 +177,7 @@ function render(){
  [cmd.command,expired?'EXPIRED':cmd.status,!privateMode&&cmd.result].filter(Boolean).join(' · '):'';
  for(const id of ['startBtn','stopBtn','closeBtn'])$(id).disabled=!live||!available||busy;
  chart();
+ portfolio?.paint();
 }
 function buttons(){
  for(const [id,hidden] of [['privacy',privateMode],['eye',$('password').type==='text']]){
@@ -192,6 +207,7 @@ function show(tab){
   b.classList.toggle('current',active);b.setAttribute('aria-pressed',String(active));
   $(b.dataset.tab).hidden=!active;
  });
+ portfolio?.activate(tab);
  if(tab==='trades')loadHistory();
  if(tab==='dashboard')chart();
  window.scrollTo(0,0);
@@ -333,7 +349,7 @@ $('preferences').onsubmit=async e=>{
 $('reload').onclick=async()=>{
  $('reload').disabled=true;
  try{
-  await Promise.all([refresh(),currentTab==='trades'&&loadHistory(),currentTab==='settings'&&!settings&&loadSettings()]);
+  await Promise.all([refresh(),portfolio?.reload(),currentTab==='trades'&&loadHistory(),currentTab==='settings'&&!settings&&loadSettings()]);
   notify(online()?t('تم تحديث البيانات','Data refreshed'):t('لا يوجد اتصال حديث بالمحرك','No fresh engine signal'));
  }finally{$('reload').disabled=false}
 };
@@ -341,6 +357,7 @@ function sessionChanged(session){
  const next=session?.user??null;
  if(user&&user.id===next?.id){user=next;return}
  generation++;requestId++;clearInterval(poll);user=next;
+ portfolio?.reset(user?.id);
  status=settings=commandInfo=trades=logs=inFlight=null;
  samples=[];available=busy=saving=historyError=false;
  $('controls').disabled=$('saveBtn').disabled=true;
@@ -399,7 +416,7 @@ let applying=false;
 function showUpdate(){if(registration?.waiting)$('update').hidden=false}
 $('later').onclick=()=>$('update').hidden=true;
 $('apply').onclick=()=>{
- if(busy||saving)return notify(t('انتظر انتهاء الطلب الجاري','Wait for the current request'));
+ if(busy||saving||portfolio?.busy())return notify(t('انتظر انتهاء الطلب الجاري','Wait for the current request'));
  if(!confirm(t('سيُعاد تحميل التطبيق وتُفقد التغييرات غير المحفوظة. متابعة؟','Reload the app and discard unsaved edits?')))return;
  if(!registration?.waiting)return location.reload();
  applying=true;registration.waiting.postMessage('ACTIVATE');
