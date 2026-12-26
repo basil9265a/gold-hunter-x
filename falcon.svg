@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+<defs>
+<linearGradient id="sun" x1="0" x2="0.34" y1="0" y2="1">
+<stop stop-color="#fff5c1"/><stop offset=".36" stop-color="#ffdb78"/><stop offset=".72" stop-color="#e8a73a"/><stop offset="1" stop-color="#a05b18"/>
+</linearGradient>
+<linearGradient id="light" x2=".7" y2="1"><stop stop-color="#ffdf89"/><stop offset=".55" stop-color="#fff1b0"/><stop offset="1" stop-color="#e8a638"/></linearGradient>
+<linearGradient id="shadow" x2=".3" y2="1"><stop stop-color="#a46115"/><stop offset=".7" stop-color="#f6ba47"/><stop offset="1" stop-color="#fff0ac"/></linearGradient>
+<g id="wing">
+<path fill="url(#sun)" d="M1 11 68 31 97 75 83 84 58 47 19 34Z"/>
+<path fill="url(#light)" d="M1 11 68 31 58 47Z"/>
+<path fill="url(#sun)" d="M22 43 54 54 67 74 37 63Z"/>
+<path fill="url(#shadow)" d="M42 72 74 84 81 94 57 91Z"/>
+</g>
+</defs>
+<use href="#wing"/><use href="#wing" transform="translate(200) scale(-1 1)"/>
+<path fill="url(#light)" fill-rule="evenodd" d="M76 23 104 23 115 31 124 35 119 47 114 41 104 43 97 62 83 41 91 32ZM98 30 103 35 110 33Z"/>
+<path fill="url(#sun)" d="M68 31 100 74 132 31 120 65 109 85 153 149 100 101 47 149 91 85Z"/>
+<path fill="url(#light)" d="M68 31 153 149 100 101Z"/>
+<path fill="url(#shadow)" d="M47 149 91 85 100 101Z"/>
+<path fill="#fff1b0" d="M100 74 132 31 109 85Z"/>
+<path fill="url(#sun)" d="M90 120 100 111 110 120 100 143Z"/>
+</svg>

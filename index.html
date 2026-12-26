@@ -1,667 +1,135 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101114">
-<title>GOLD HUNTER X • Premium</title>
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
-
-<style>
-*{box-sizing:border-box}
-:root{
- --gold:#e7bd65;
- --bg:#0b0d10;
- --card:#15181e;
- --border:#2b3039;
- --muted:#9299a6;
-}
-body{
- margin:0;background:var(--bg);
- color:#f5f5f5;
- font-family:Arial,sans-serif;
-}
-main{
- max-width:650px;
- margin:auto;padding:16px;
-}
-header{
- display:flex;align-items:center;
- justify-content:space-between;
- margin:12px 0 24px;
-}
-h1{font-size:23px;color:var(--gold);margin:0}
-h2{font-size:17px;color:var(--gold)}
-small,.muted{color:var(--muted)}
-.card{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:16px;
- padding:17px;margin-bottom:14px;
-}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-.metric{
- background:var(--card);
- border:1px solid var(--border);
- padding:17px;border-radius:14px;
-}
-.metric strong{
- display:block;font-size:25px;
- color:var(--gold);margin-top:9px;
-}
-button,input,select{
- font:inherit;border-radius:10px;
- padding:13px;
-}
-button{
- border:0;cursor:pointer;
- font-weight:bold;
-}
-button:disabled{opacity:.45;cursor:not-allowed}
-input,select{
- width:100%;background:#0e1116;
- border:1px solid var(--border);
- color:white;margin:8px 0 15px;
-}
-.gold{background:var(--gold);color:#111}
-.green{background:#166534;color:white}
-.red{background:#991b1b;color:white}
-.outline{
- background:transparent;color:#f87171;
- border:1px solid #991b1b;
-}
-.full{width:100%;margin-top:10px}
-.row{
- display:flex;align-items:center;
- justify-content:space-between;
- gap:12px;padding:13px 0;
- border-bottom:1px solid var(--border);
-}
-.row:last-child{border:0}
-.row input[type=checkbox]{
- width:23px;height:23px;margin:0;
- accent-color:var(--gold);
-}
-.badge{
- border:1px solid #82672f;
- color:var(--gold);
- padding:6px 10px;
- border-radius:20px;font-size:12px;
-}
-.hidden{display:none!important}
-#message{
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- color:var(--gold);font-size:13px;
- padding:10px 0;
-}
-nav{
- display:flex;gap:8px;
- margin:18px 0;
-}
-nav button{
- flex:1;background:var(--card);
- color:var(--gold);font-size:12px;
-}
-.trade{
- padding:12px 0;
- border-bottom:1px solid var(--border);
- font-size:13px;
- line-height:1.8;
-}
-#login{margin-top:12vh}
-
-:root{--gold:#e9c67e;--bg:#080b10;--card:#131820;--border:#292d36;--muted:#a1a8b5}body{background:radial-gradient(ellipse at top,#242018 0, #080b10 45%);font-family:system-ui,sans-serif}main{max-width:520px;padding:20px 16px 100px}header{margin:10px 0 24px}h1{font-size:21px;letter-spacing:1px}h2{letter-spacing:.3px}.card,.metric{border-radius:20px;background:linear-gradient(145deg,#191e27,#10141b);box-shadow:0 8px 24px #0003}.metric strong{font-size:27px}.metric:first-child{grid-column:1/-1;padding:26px;background:linear-gradient(125deg,#30271a,#171b22 70%)}.metric:first-child strong{font-size:43px}.metric:last-child{grid-column:1/-1}.gold{background:linear-gradient(110deg,#f3d99c,#c99b4b)}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);z-index:10;background:#10141bf5;padding:10px 12px calc(12px + env(safe-area-inset-bottom));margin:0;border-top:1px solid var(--border);backdrop-filter:blur(16px)}nav button{background:transparent;color:var(--muted);padding:12px 4px}nav button.active{color:var(--gold);background:#30271a}#message{position:sticky;bottom:85px;background:#10141b;border-radius:10px}#message:empty{display:none}#login{margin-top:5vh}#installBtn{margin-bottom:14px}.row input[type=checkbox]{accent-color:var(--gold)}.trade{overflow-wrap:anywhere}button:focus-visible{outline:2px solid var(--gold)}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gold Hunter X</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./falcon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png?v=2">
+<link rel="stylesheet" href="./studio.css?v=2">
+<script defer src="./studio.js?v=2"></script>
 </head>
 <body>
-<main>
-
 <header>
- <div>
-  <h1>♛ GOLD HUNTER X</h1>
-  <small>Premium • Smart Trading System</small>
+ <div class="brand" dir="ltr"><img src="./falcon.svg" alt="">GOLD HUNTER <b>X</b></div>
+ <div class="tools">
+  <span class="demo"><i></i><span data-en="Demo only">تجريبي فقط</span></span>
+  <button id="privacy" class="ic" hidden data-icon="eye"></button>
+  <button id="language" class="ic" aria-label="English">EN</button>
  </div>
- <span class="badge">DEMO ONLY</span>
 </header>
-
-<section id="login" class="card">
- <h2>Secure Login</h2>
- <p class="muted">Private trading dashboard</p>
- <label>Email</label>
- <input id="email" type="email"
- autocomplete="username">
- <label>Password</label>
- <input id="password" type="password"
- autocomplete="current-password">
- <button id="loginBtn" class="gold full">
- SIGN IN
- </button>
-</section>
-
-<button id="installBtn" class="gold full">Install app / Add to Home Screen</button>
-<div id="app" class="hidden">
-
-<div class="card">
- <div class="row">
-  <span>Server connection</span>
-  <strong id="connection">OFFLINE</strong>
- </div>
- <div class="row">
-  <span>Bot status</span>
-  <strong id="running">UNKNOWN</strong>
- </div>
- <div class="row">
-  <span>Active strategy</span>
-  <span id="activeStrategy">—</span>
- </div>
- <small id="heartbeat">No heartbeat</small><div id="connectionDetails" class="muted"></div>
-</div>
-
-<nav>
- <button data-tab="dashboard">Dashboard</button>
- <button data-tab="trades">Trades</button>
- <button data-tab="settings">Settings</button>
-</nav>
-
-<section id="dashboard">
-
-<div class="grid">
- <div class="metric">
-  <small>Balance</small>
-  <strong id="balance">—</strong>
- </div>
- <div class="metric">
-  <small>Equity</small>
-  <strong id="equity">—</strong>
- </div>
- <div class="metric">
-  <small>Floating Profit</small>
-  <strong id="profit">—</strong>
- </div>
- <div class="metric">
-  <small>Open Positions</small>
-  <strong id="positions">—</strong>
- </div>
-</div>
-
-<div class="card" style="margin-top:14px">
- <h2>Bot Control</h2>
- <div class="grid">
-  <button id="startBtn" class="green" disabled>
-   ▶ START
-  </button>
-  <button id="stopBtn" class="red" disabled>
-   ■ STOP
-  </button>
- </div>
- <button id="closeBtn"
- class="outline full" disabled>
- CLOSE ALL BOT POSITIONS
- </button>
- <p class="muted" id="botMessage">
- Waiting for engine connection
- </p>
- <div id="commandResult"></div>
-</div>
-
-<div class="card">
- <h2>Market Monitor</h2>
- <div class="row">
-  <span>Symbol</span>
-  <strong>XAUUSDm</strong>
- </div>
- <div class="row">
-  <span>Spread</span>
-  <span id="spread">—</span>
- </div>
- <div class="row">
-  <span>Market state</span>
-  <span id="marketState">—</span>
- </div>
-</div>
-
-</section>
-
-<section id="trades" class="hidden">
- <div class="card">
-  <h2>Trading History</h2>
-  <div id="tradeList">No trades loaded</div>
- </div>
- <div class="card">
-  <h2>System Logs</h2>
-  <div id="logList">No logs loaded</div>
+<main>
+<section id="login">
+ <canvas id="hills" aria-hidden="true"></canvas>
+ <div class="access">
+  <div class="sigil"><span></span><img src="./falcon.svg" alt=""></div>
+  <h1 dir="ltr">GOLD HUNTER <b>X</b></h1>
+  <div class="kicker" dir="ltr">TRADING TERMINAL</div>
+  <form id="credentials">
+    <h2 data-en="Welcome back">أهلًا بعودتك</h2>
+    <label for="email" data-en="Email address">البريد الإلكتروني</label>
+    <div class="field"><span data-icon="mail"></span><input id="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="username" required></div>
+    <label for="password" data-en="Password">كلمة المرور</label>
+    <div class="field"><span data-icon="lock"></span><input id="password" type="password" dir="ltr" placeholder="••••••••" autocomplete="current-password" required><button id="eye" type="button" class="ic" data-icon="eye"></button></div>
+    <p id="loginError" role="alert"></p>
+    <button id="loginBtn" class="gold wide" disabled><span data-en="Sign in">تسجيل الدخول</span><span class="flip" data-icon="arrow"></span></button>
+  </form>
+  <button class="install link"><span data-icon="install"></span><span data-en="Install the app">تثبيت التطبيق</span></button>
  </div>
 </section>
-
-<section id="settings" class="hidden">
- <div class="card">
-  <h2>Trading Settings</h2>
-
-  <label>Lot size per position</label>
-  <input value="0.01" disabled>
-
-  <label>Basket profit target ($)</label>
-  <input id="target" type="number"
-  min="0.1" step="0.1" value="10">
-
-  <label>Risk budget (%)</label>
-  <input id="risk" type="number"
-  min="0.1" max="5" step="0.1" value="3">
-
-  <div class="row">
-   <span>Smart additions</span>
-   <input id="additions" type="checkbox" checked>
-  </div>
-  <div class="row">
-   <span>Trailing stop</span>
-   <input id="trailing" type="checkbox" checked>
-  </div>
-  <div class="row">
-   <span>News filter</span>
-   <input id="newsFilter" type="checkbox" checked>
-  </div>
+<div id="app" hidden>
+ <div class="greeting">
+  <div><h1 id="hello"></h1><div id="today" class="hint"></div></div>
+  <button class="ic" id="reload" data-icon="refresh"></button>
  </div>
-
- <div class="card">
-  <h2>Trading Strategies</h2>
-  <div id="strategies"></div>
-  <button id="saveBtn" class="gold full">
-   SAVE SETTINGS
-  </button>
- </div>
-
- <button id="logoutBtn" class="outline full">
- SIGN OUT
- </button>
-</section>
-
+ <div class="state"><span id="connection"></span><span id="heartbeat"></span></div>
+ <nav>
+  <button data-tab="dashboard" class="current"><span data-icon="home"></span><span data-en="Overview">الرئيسية</span></button>
+  <button data-tab="trades"><span data-icon="history"></span><span data-en="Activity">السجل</span></button>
+  <button data-tab="settings"><span data-icon="settings"></span><span data-en="Settings">الإعدادات</span></button>
+ </nav>
+ <section id="dashboard" class="grid">
+  <article class="wallet">
+    <div class="pair"><span data-en="Account balance">رصيد الحساب</span><span class="tag">USD</span></div>
+    <strong id="balance" dir="ltr">—</strong>
+    <div class="curve">
+     <div class="pair hint"><span data-en="Equity · this session">حقوق الحساب في الجلسة</span><span dir="ltr" id="spanTime"></span></div>
+     <canvas id="graph" aria-hidden="true"></canvas><div id="graphMessage"></div><div id="range" class="hint"></div>
+    </div>
+    <div class="metrics">
+      <div><small data-en="Equity">حقوق الحساب</small><strong dir="ltr" id="equity">—</strong></div>
+      <div><small data-en="Floating P/L">الربح العائم</small><strong dir="ltr" id="profit">—</strong></div>
+      <div><small data-en="Open positions">صفقات مفتوحة</small><strong id="positions">—</strong></div>
+    </div>
+  </article>
+  <article class="control">
+    <div class="pair"><h2><span data-icon="bot"></span><span data-en="Bot controls">التحكم بالبوت</span></h2><span id="running" class="tag"></span></div>
+    <p class="hint" dir="auto" id="botMessage"></p>
+    <div class="actions">
+      <button id="startBtn" disabled class="green"><span data-icon="play"></span><span data-en="Start">تشغيل</span></button>
+      <button id="stopBtn" disabled class="red"><span data-icon="stop"></span><span data-en="Stop">إيقاف</span></button>
+    </div>
+    <button class="wide outline" id="closeBtn" disabled data-en="Close all bot positions">إغلاق جميع صفقات البوت</button>
+    <div id="commandResult" class="hint" dir="auto" role="status"></div>
+  </article>
+  <article class="market">
+    <div class="pair"><h2><span data-icon="market"></span><span data-en="Gold market">سوق الذهب</span></h2><span class="tag" dir="ltr">XAUUSDm</span></div>
+    <div class="rows">
+      <div class="pair"><span data-en="Market state">حالة السوق</span><b id="marketState" dir="auto">—</b></div>
+      <div class="pair"><span data-en="Spread">السبريد</span><b id="spread">—</b></div>
+      <div class="pair"><span data-en="Strategy">الاستراتيجية</span><b id="activeStrategy" dir="auto">—</b></div>
+    </div>
+  </article>
+ </section>
+ <section id="trades" class="grid" hidden>
+  <article>
+    <div class="pair"><h2 data-en="Recent trades">آخر الصفقات</h2><span class="tag" id="total"></span></div>
+    <div class="tabs">
+     <button data-filter="all" class="current" data-en="All">الكل</button>
+     <button data-filter="win" data-en="Positive">رابحة</button>
+     <button data-filter="loss" data-en="Negative">خاسرة</button>
+    </div>
+    <div id="tradeList"></div>
+  </article>
+  <article><h2 data-en="System log">سجل النظام</h2><div id="logList"></div></article>
+ </section>
+ <section id="settings" hidden>
+  <form id="preferences">
+   <fieldset class="grid" id="controls" disabled>
+    <article>
+     <h2 data-en="Trading settings">إعدادات التداول</h2>
+     <label for="lot" data-en="Lot per position">حجم العقد لكل صفقة</label><input id="lot" disabled value="0.01">
+     <label for="target" data-en="Basket target ($)">هدف السلة بالدولار</label><input id="target" type="number" required min="0.1" step="0.1">
+     <label for="risk" data-en="Risk budget (%)">نسبة المخاطرة (%)</label><input id="risk" type="number" required min="0.1" max="5" step="0.1">
+     <div class="rows">
+      <label class="pair"><span data-en="Smart additions">الإضافات الذكية</span><input type="checkbox" id="additions"></label>
+      <label class="pair"><span data-en="Trailing stop">وقف متحرك</span><input type="checkbox" id="trailing"></label>
+      <label class="pair"><span data-en="News filter">فلتر الأخبار</span><input type="checkbox" id="newsFilter"></label>
+     </div>
+    </article>
+    <article><h2 data-en="Strategies">الاستراتيجيات</h2><div class="rows" id="strategies"></div></article>
+   </fieldset>
+   <p id="settingsError" role="alert"></p>
+   <button class="gold wide" id="saveBtn" disabled data-en="Save settings">حفظ الإعدادات</button>
+  </form>
+  <article class="options">
+   <div class="pair"><h2 data-en="Application">التطبيق</h2><span class="tag">GHX UI 2.0</span></div>
+   <button class="install link"><span data-icon="install"></span><span data-en="Install the app">تثبيت التطبيق</span></button>
+   <button class="link" id="check"><span data-icon="refresh"></span><span data-en="Check for updates">التحقق من التحديثات</span></button>
+   <button class="link" id="logoutBtn"><span data-icon="exit"></span><span data-en="Sign out">تسجيل الخروج</span></button>
+  </article>
+ </section>
 </div>
-
-<div id="message" role="status"></div>
-
-<p class="muted" style="text-align:center;font-size:11px">
- GOLD HUNTER X V1 • Demo environment
-</p>
-
 </main>
-
-<script type="module">
-
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
-
-const URL =
-'https://bjnfoipcqsnzmecbliet.supabase.co';
-
-const KEY =
-'sb_publishable_RyIQ9C4f457bV_Ii2ggOEA_-cJ1YGeW';
-
-const db = createClient(URL, KEY);
-
-const $ = id => document.getElementById(id);
-
-let user = null;
-let timer = null;
-let busy = false;
-let online = false;
-let generation = 0;
-let commandBusy=false, commandAvailable=false;
-
-const names = {
- trend_follow:'Trend Following',
- momentum:'Momentum',
- ema:'Moving Average',
- rsi:'RSI',
- support_resistance:'Support & Resistance',
- breakout:'Breakout',
- break_retest:'Break & Retest',
- w_pattern:'W Pattern',
- m_pattern:'M Pattern',
- news_trading:'News Trading'
-};
-
-function message(text){
- $('message').textContent = text;
-}
-
-function showTab(tab){
- document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
- for(const id of ['dashboard','trades','settings']){
-  $(id).classList.toggle('hidden',id!==tab);
- }
- if(tab==='trades') loadTrades();
-}
-
-document.querySelectorAll('[data-tab]')
-.forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-
-for(const [key,label] of Object.entries(names)){
- const row=document.createElement('label');
- row.className='row';
-
- const span=document.createElement('span');
- span.textContent=label;
-
- const input=document.createElement('input');
- input.type='checkbox';
- input.id='strategy_'+key;
- input.checked=key!=='news_trading';
-
- row.append(span,input);
- $('strategies').append(row);
-}
-
-function money(v){
- return v==null?'—':'$'+Number(v).toFixed(2);
-}
-
-function setOnline(value){
- online=value;
- for(const id of ['startBtn','stopBtn','closeBtn']){
-  $(id).disabled=!online||commandBusy||!commandAvailable;
- }
- $('connection').textContent=online?'ONLINE':'OFFLINE';
- $('connection').style.color=online?'#4ade80':'#f87171';
-}
-
-async function login(){
- $('loginBtn').disabled=true;
- message('Signing in...');
- try{
-  const {error}=await db.auth.signInWithPassword({
-   email:$('email').value.trim(),
-   password:$('password').value
-  });
-  if(error) throw error;
-  $('password').value='';
-  message('');
- }catch(e){
-  message(e.message);
- }finally{
-  $('loginBtn').disabled=false;
- }
-}
-
-$('loginBtn').onclick=login;
-
-$('logoutBtn').onclick=async()=>{
- const {error}=await db.auth.signOut();
- if(error) message(error.message);
-};
-
-async function loadSettings(){
- if(!user)return;
-
- const {data,error}=await db
- .from('ghx_settings')
- .select('*')
- .eq('user_id',user.id)
- .maybeSingle();
-
- if(error)throw error;
-
- if(!data){
-  const {error:e}=await db
-  .from('ghx_settings')
-  .insert({user_id:user.id});
-  if(e)throw e;
-  return loadSettings();
- }
-
- $('target').value=data.basket_target;
- $('risk').value=data.risk_percent;
- $('additions').checked=!!data.smart_additions;
- $('trailing').checked=!!data.trailing_stop;
- $('newsFilter').checked=!!data.news_filter;
-
- for(const key of Object.keys(names)){
-  $('strategy_'+key).checked=!!data.strategies?.[key];
- }
-}
-
-$('saveBtn').onclick=async()=>{
- if(!user)return;
-
- const target=Number($('target').value);
- const risk=Number($('risk').value);
-
- if(!Number.isFinite(target)||target<=0||
- !Number.isFinite(risk)||risk<0.1||risk>5){
-  message('Invalid target or risk budget.');
-  return;
- }
-
- const strategies={};
- for(const key of Object.keys(names)){
-  strategies[key]=$('strategy_'+key).checked;
- }
-
- $('saveBtn').disabled=true;
-
- try{
-  const {error}=await db.from('ghx_settings')
-  .update({
-   basket_target:target,
-   risk_percent:risk,
-   smart_additions:$('additions').checked,
-   trailing_stop:$('trailing').checked,
-   news_filter:$('newsFilter').checked,
-   strategies,
-   updated_at:new Date().toISOString()
-  }).eq('user_id',user.id);
-
-  if(error)throw error;
-
-  message('Settings saved. Engine must load them.');
-
- }catch(e){
-  message(e.message);
- }finally{
-  $('saveBtn').disabled=false;
- }
-};
-
-async function refresh(){
- if(!user||busy)return;
-
- busy=true;
- const uid=user.id;
- const version=generation;
-
- try{
-  const {data,error}=await db.from('ghx_status')
-  .select('*').eq('user_id',uid).maybeSingle();
-
-  if(version!==generation)return;
-  if(error)throw error;
-
-  const age=data?.last_heartbeat?
-  Date.now()-Date.parse(data.last_heartbeat):Infinity;
-
-  setOnline(!!data?.connected&&Number.isFinite(age)&&age>=-30000&&age<30000);
-
-  $('running').textContent=
-  online?(data.running?'RUNNING':'STOPPED'):'UNKNOWN';
-
-  $('balance').textContent=money(data?.balance);
-  $('equity').textContent=money(data?.equity);
-  $('profit').textContent=money(data?.floating_profit);
-  $('positions').textContent=data?.open_positions??'—';
-  $('spread').textContent=data?.spread??'—';
-  $('activeStrategy').textContent=data?.active_strategy??'—';
-  $('marketState').textContent=data?.market_state??'—';
-
-  $('botMessage').textContent=online?
-  (data.status_message??'Connected'):
-  'Engine offline or heartbeat expired.';
-
-  $('heartbeat').textContent=data?.last_heartbeat?
-  'Last update: '+new Date(data.last_heartbeat)
-  .toLocaleTimeString():'No heartbeat';
-
-  $('connectionDetails').textContent=Number.isFinite(age)?'Heartbeat age: '+(age/1000).toFixed(1)+'s':'Waiting for heartbeat';
-  const {data:cmd,error:ce}=await db.from('ghx_commands')
-  .select('command,status,result,expires_at')
-  .eq('user_id',uid)
-  .order('created_at',{ascending:false})
-  .limit(1).maybeSingle();
-
-  if(version!==generation)return;
-  if(ce){commandAvailable=false;setOnline(online);$('commandResult').textContent=ce.message;return;}
-  commandAvailable=true;setOnline(online);
-
-  const expired=cmd?.status==='PENDING'&&
-  Date.parse(cmd.expires_at)<Date.now();
-
-  $('commandResult').textContent=cmd?
-  cmd.command+': '+(expired?'EXPIRED':cmd.status)+
-  (cmd.result?' — '+cmd.result:''):'';
-
- }catch(e){
-  if(version===generation){
-   setOnline(false);
-   message('Connection error: '+e.message);
-  }
- }finally{
-  busy=false;
- }
-}
-
-async function command(name){
- if(!user||!online||commandBusy||!commandAvailable){
-  message('Engine is offline.');
-  return;
- }
-
- if(name==='CLOSE_ALL'&&
- !confirm('Close all positions managed by this demo bot?'))
- return;
-
- if(name==='START'&&
- !confirm('Request DEMO trading start?'))
- return;
-
- commandBusy=true;setOnline(online);
- try{
-  const {error}=await db.from('ghx_commands')
-  .insert({user_id:user.id,command:name});
-
-  if(error)throw error;
-
-  message('Command queued: '+name+
-  '. Waiting for engine confirmation.');
-
-  await refresh();
-
- }catch(e){
-  message(e.message);
- }finally{commandBusy=false;setOnline(online);}
-}
-
-$('startBtn').onclick=()=>command('START');
-$('stopBtn').onclick=()=>command('STOP');
-$('closeBtn').onclick=()=>command('CLOSE_ALL');
-
-function renderRows(id,rows,formatter){
- const el=$(id);
- el.replaceChildren();
-
- if(!rows?.length){
-  el.textContent='No records yet.';
-  return;
- }
-
- for(const item of rows){
-  const div=document.createElement('div');
-  div.className='trade';
-  div.textContent=formatter(item);
-  el.append(div);
- }
-}
-
-async function loadTrades(){
- if(!user)return;
- const uid=user.id;
- const version=generation;
-
- const [trades,logs]=await Promise.all([
-  db.from('ghx_trades').select('*')
-  .eq('user_id',uid)
-  .order('opened_at',{ascending:false}).limit(50),
-  db.from('ghx_logs').select('*')
-  .eq('user_id',uid)
-  .order('created_at',{ascending:false}).limit(30)
- ]);
-
- if(version!==generation)return;
-
- if(trades.error||logs.error){
-  message(trades.error?.message||logs.error?.message);
-  return;
- }
-
- renderRows('tradeList',trades.data,t=>
-  `${t.direction} ${t.symbol} | ${t.lot} lot | `+
-  `${t.status} | P/L ${money(t.profit)}`
- );
-
- renderRows('logList',logs.data,l=>
-  `${new Date(l.created_at).toLocaleString()} | `+
-  `${l.level}: ${l.message}`
- );
-}
-
-async function sessionChanged(session){
- const version=++generation;
-
- clearInterval(timer);
- commandAvailable=false;
- setOnline(false);
-
- user=session?.user??null;
-
- $('login').classList.toggle('hidden',!!user);
- $('app').classList.toggle('hidden',!user);
-
- if(!user)return;
-
- try{
-  await loadSettings();
-  if(version!==generation)return;
-
-  await refresh();
-  if(version!==generation)return;
-
-  timer=setInterval(refresh,5000);
-
- }catch(e){
-  message(e.message);
- }
-}
-
-db.auth.onAuthStateChange((event,session)=>{
- if(event==='TOKEN_REFRESHED')return;
- setTimeout(()=>sessionChanged(session),0);
-});
-
-
-showTab('dashboard');
-window.addEventListener('offline',()=>{commandAvailable=false;setOnline(false);$('running').textContent='UNKNOWN';});
-window.addEventListener('online',()=>refresh());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-$('installBtn').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;}else{alert('Android: open in Chrome, menu ⋮ → Install app or Add to Home screen. iPhone: Safari → Share → Add to Home Screen.');}};
-window.addEventListener('appinstalled',()=>{$('installBtn').classList.add('hidden');});
-if(matchMedia('(display-mode: standalone)').matches)$('installBtn').classList.add('hidden');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>message('Install setup: '+e.message));
-</script>
+<div id="toast" role="status" hidden></div>
+<div id="update" hidden><span data-en="A new version is available">يتوفر تحديث للتطبيق</span><button id="apply" class="gold" data-en="Update">تحديث</button><button id="later" data-en="Later">لاحقًا</button></div>
+<dialog id="guide">
+ <h2 data-en="Install Gold Hunter X">تثبيت Gold Hunter X</h2>
+ <p id="steps"></p>
+ <form method="dialog"><button class="gold wide" data-en="Done">تم</button></form>
+</dialog>
 </body>
 </html>
